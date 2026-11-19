@@ -1,0 +1,25 @@
+# Secrets et identifiants
+.env
+*.env
+*.pfx
+*.pem
+*.key
+*.p12
+*.publishsettings
+**/secrets/**
+*.local.json
+*.local.bicepparam
+kubeconfig*
+.azure/
+# Terraform
+*.tfstate
+*.tfstate.*
+.terraform/
+*.tfvars
+crash.log
+# Exports non anonymisés
+captures-brutes/
+exports-bruts/
+*.har
+*.pcap
+*.pcapng
