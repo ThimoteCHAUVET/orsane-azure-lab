@@ -5,11 +5,12 @@ Une saison prépare une certification. Chaque saison a son dossier, chaque parti
 ```
 saisons/
 └── sX-<certification>/          ex. s1-az-104/
-    ├── README.md                présentation de la saison et tableau de ses parties
+    ├── README.md                la saison et la liste de ses parties
     └── sXpYY-<mot-clé>/         ex. s1p03-stockage-blob/
-        ├── README.md
-        ├── guide.md
-        ├── scripts/  schemas/  captures/  panne/  revision/
+        ├── README.md            la mission et ce que j'ai fait
+        ├── guide.md             le pas-à-pas avec captures
+        ├── captures/
+        └── scripts/             seulement si la partie a du code
 ```
 
 Les dossiers sont créés au moment où la partie démarre. Noms en minuscules, sans accents.
