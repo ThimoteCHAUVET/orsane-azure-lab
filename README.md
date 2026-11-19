@@ -34,12 +34,10 @@ Chaque partie a son dossier `saisons/<saison>/<partie>/` :
 
 | Fichier ou dossier | Contenu |
 |---|---|
-| `README.md` | La mission, **mes choix et pourquoi**, les preuves, ce qui a coincé, ce que j'ai appris |
-| `guide.md` | Le pas-à-pas pour refaire la partie, écrit après sa validation |
-| `main.bicep`, `scripts/` | Mon code (Bicep, Azure CLI, PowerShell), sans aucun secret |
-| `schemas/`, `captures/` | Schémas et captures masquées |
-| `panne/` | Une panne diagnostiquée : symptôme, démarche, cause, correction |
-| `revision/` | Fiche de révision, questions d'examen et d'entretien, cartes Anki |
+| `README.md` | La mission, ce que j'ai construit, les preuves, ce qui a coincé, ce que j'ai appris |
+| `guide.md` | Le pas-à-pas avec captures pour refaire la partie |
+| `captures/` | Les captures d'écran, masquées |
+| `scripts/` | Mon code (Azure CLI, PowerShell, Bicep, Terraform), sans aucun secret |
 
 ## Organisation du repo
 
