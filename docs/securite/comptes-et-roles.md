@@ -8,9 +8,9 @@ Ce document dit qui administre le tenant `Banque Orsane - Lab` et l'abonnement `
 
 | Compte | À quoi il sert | Rôle Microsoft Entra | Rôle Azure | Méthodes de connexion |
 |---|---|---|---|---|
-| Compte Microsoft personnel | Payer l'abonnement, rien d'autre | Aucun | Aucun | Sans mot de passe, géré sur account.microsoft.com |
-| `thimote.chauvet (ou votre user)` | Le travail de tous les jours | Aucun | Reader sur `mg-orsane`, Contributor seulement sur les resource groups de lab | Passkey dans Microsoft Authenticator, notification en secours |
-| `adm-thimote(ou votre user adm` | Administrer : identité, droits, policies | Global Administrator | Owner sur `mg-orsane` | Passkey dans Microsoft Authenticator, notification en secours |
+| Compte Microsoft personnel | Payer l'abonnement ; dernier recours, jamais utilisé pour administrer | Global Administrator | Owner sur l'abonnement | Sans mot de passe, géré sur account.microsoft.com |
+| `thimote.chauvet` | Le travail de tous les jours | Aucun | Reader sur `mg-orsane`, Contributor seulement sur les resource groups de lab | Passkey dans Microsoft Authenticator, notification en secours |
+| `adm-thimote` | Administrer : identité, droits, policies | Global Administrator | Owner sur `mg-orsane` | Passkey dans Microsoft Authenticator, notification en secours |
 | `bg-01` | Accès d'urgence | Global Administrator | Aucun (élévation d'accès si besoin) | Passkey Windows Hello sur le PC + passkey dans Bitwarden |
 | `bg-02` | Accès d'urgence | Global Administrator | Aucun (élévation d'accès si besoin) | Passkey Windows Hello sur le PC + passkey dans Bitwarden |
 
@@ -18,11 +18,11 @@ Tous les comptes sauf le compte personnel sont des comptes cloud, créés direct
 
 ## Pourquoi c'est organisé comme ça
 
-Je ne travaille jamais au quotidien avec un compte qui a des droits élevés. Le compte `thimote.chauvet (ou votre user)` peut tout lire mais ne peut ni donner de droits, ni toucher aux policies. Si sa session est volée, les dégâts restent limités.
+Je ne travaille jamais au quotidien avec un compte qui a des droits élevés. Le compte `thimote.chauvet` peut tout lire mais ne peut ni donner de droits, ni toucher aux policies. Si sa session est volée, les dégâts restent limités.
 
-Le compte `adm-thimote(ou votre user adm` ne sert qu'à administrer, dans une fenêtre de navigation privée. Il n'a pas de rôle « éligible » parce que le tenant est en licence Free et n'a pas PIM : ses droits sont donc permanents, ce qui est une limite connue.
+Le compte `adm-thimote` ne sert qu'à administrer, dans une fenêtre de navigation privée. Il n'a pas de rôle « éligible » parce que le tenant est en licence Free et n'a pas PIM : ses droits sont donc permanents, ce qui est une limite connue.
 
-Le compte personnel a créé l'abonnement. C'est un compte Microsoft grand public : le tenant ne contrôle ni ses méthodes de connexion, ni ses journaux. Je lui ai retiré tous ses rôles. Il garde seulement la facturation, qui ne dépend pas d'Azure RBAC.
+Le compte personnel a créé l'abonnement. C'est un compte Microsoft grand public : le tenant ne contrôle ni ses méthodes de connexion, ni ses journaux. Je lui ai laissé ses rôles (Global Administrator et Owner sur l'abonnement) comme filet de sécurité de plus, mais je ne m'en sers jamais pour administrer. C'est un risque que j'accepte dans un lab : il est protégé par une connexion sans mot de passe, et toute attribution de rôle déclenche une alerte. Dans une banque, ce compte n'aurait aucun droit.
 
 Les deux comptes d'urgence n'ont aucun rôle Azure. Global Administrator ne donne aucun droit sur les ressources tant qu'on ne passe pas par l'élévation d'accès, et c'est voulu : on ne s'en sert que pour réparer.
 
@@ -32,7 +32,7 @@ Pour l'authentification, toutes les méthodes sont des passkeys, qui résistent 
 
 Chaque groupe de comptes repose sur des supports différents, pour qu'une seule perte ne bloque pas tout :
 
-- administration (`adm-thimote(ou votre user adm`) : le téléphone ;
+- administration (`adm-thimote`) : le téléphone ;
 - urgence (`bg-01`, `bg-02`) : le PC (Windows Hello) et Bitwarden ;
 - aucun compte d'urgence n'a de méthode sur le téléphone, et le compte d'administration n'a pas de passkey dans Bitwarden.
 
@@ -40,7 +40,7 @@ Le mot de passe maître de Bitwarden et son code de récupération, ainsi que le
 
 ## Procédure d'accès d'urgence
 
-Quand l'utiliser : `adm-thimote(ou votre user adm` est inutilisable (téléphone perdu, compte bloqué, compte compromis), ou une mauvaise configuration empêche les administrateurs de se connecter.
+Quand l'utiliser : `adm-thimote` est inutilisable (téléphone perdu, compte bloqué, compte compromis), ou une mauvaise configuration empêche les administrateurs de se connecter.
 
 1. Prendre un poste sain : le PC habituel s'il n'est pas en cause, sinon n'importe quel ordinateur avec Bitwarden.
 2. Se connecter avec `bg-01` ou `bg-02`, par la passkey Windows Hello sur le PC ou par la passkey Bitwarden ailleurs.
@@ -59,18 +59,18 @@ Dernier test : 24 novembre 2026, réussi pour `bg-01` et `bg-02`.
 
 ## Changement ou perte d'appareil
 
-**Téléphone perdu ou changé.** Se connecter avec un compte d'urgence. Sur `adm-thimote(ou votre user adm`, utiliser « Require re-register multifactor authentication » et « Revoke sessions ». À la connexion suivante, `adm-thimote(ou votre user adm` enregistre une nouvelle passkey sur le nouveau téléphone.
+**Téléphone perdu ou changé.** Se connecter avec un compte d'urgence. Sur `adm-thimote`, utiliser « Require re-register multifactor authentication » et « Revoke sessions ». À la connexion suivante, `adm-thimote` enregistre une nouvelle passkey sur le nouveau téléphone.
 
 **PC perdu ou changé.** Les passkeys Windows Hello sont perdues. Les comptes d'urgence restent utilisables avec la passkey Bitwarden. Sur le nouveau PC, ajouter une nouvelle passkey Windows Hello à `bg-01` et `bg-02`, puis supprimer les anciennes.
 
-**PC et téléphone perdus en même temps.** Sur un nouvel ordinateur, ouvrir Bitwarden avec le mot de passe maître et le code de récupération notés sur papier, se connecter avec un compte d'urgence par sa passkey Bitwarden, puis réparer le reste dans l'ordre : `adm-thimote(ou votre user adm`, puis les passkeys Windows Hello.
+**PC et téléphone perdus en même temps.** Sur un nouvel ordinateur, ouvrir Bitwarden avec le mot de passe maître et le code de récupération notés sur papier, se connecter avec un compte d'urgence par sa passkey Bitwarden, puis réparer le reste dans l'ordre : `adm-thimote`, puis les passkeys Windows Hello.
 
 Avant de se débarrasser d'un appareil, on ajoute d'abord la nouvelle méthode, on la teste, et seulement ensuite on supprime l'ancienne.
 
 ## En cas de doute sur une compromission
 
 1. Se connecter avec un compte d'urgence depuis un poste sain.
-2. Révoquer les sessions de tous les comptes et réinitialiser les méthodes de connexion de `thimote.chauvet (ou votre user)` et `adm-thimote(ou votre user adm`.
+2. Révoquer les sessions de tous les comptes et réinitialiser les méthodes de connexion de `thimote.chauvet` et `adm-thimote`.
 3. Lire le journal d'activité de l'abonnement (créations de ressources, attributions de rôles) et les journaux de connexion.
 4. Supprimer toute ressource inconnue, en commençant par les machines virtuelles, et vérifier toutes les régions.
 5. Supprimer les accès suspects : identités d'application, secrets, clés, jetons GitHub.
