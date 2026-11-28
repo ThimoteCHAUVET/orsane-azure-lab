@@ -1,0 +1,224 @@
+[
+  {
+    "definitionVersion": "1.*.*",
+    "displayName": "Références SKU de taille de machine virtuelle autorisées",
+    "enforcementMode": "Default",
+    "id": "/providers/Microsoft.Management/managementGroups/mg-orsane/providers/Microsoft.Authorization/policyAssignments/d582cfa2d5f85fb7970dbd67",
+    "instanceId": "00000000-0000-0000-0000-000000000000",
+    "metadata": {
+      "createdBy": "00000000-0000-0000-0000-000000000000",
+      "createdOn": "2026-11-25T20:04:54.3626371Z",
+      "parameterScopes": {},
+      "updatedBy": "00000000-0000-0000-0000-000000000000",
+      "updatedOn": "2026-11-25T20:55:27.8161096Z"
+    },
+    "name": "d582cfa2d5f85fb7970dbd67",
+    "nonComplianceMessages": [
+      {
+        "message": "Taille de VM refusée. Tailles autorisées : B1s, B1ms, B2s, B2ms, B2ats_v2, B2als_v2, D2s_v5, D2as_v5"
+      }
+    ],
+    "notScopes": [],
+    "overrides": [],
+    "parameters": {
+      "listOfAllowedSKUs": {
+        "value": [
+          "standard_b1s",
+          "standard_b1ms",
+          "standard_b2s",
+          "standard_b2ms",
+          "standard_b2ats_v2",
+          "standard_b2als_v2",
+          "standard_d2s_v5",
+          "standard_d2as_v5"
+        ]
+      }
+    },
+    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/00000000-0000-0000-0000-000000000000",
+    "resourceSelectors": [],
+    "scope": "/providers/Microsoft.Management/managementGroups/mg-orsane",
+    "systemData": {
+      "createdAt": "2026-11-25T20:04:54.3146999Z",
+      "createdBy": "adm-thimote@tenant.onmicrosoft.com",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-11-25T20:55:27.7828426Z",
+      "lastModifiedBy": "adm-thimote@tenant.onmicrosoft.com",
+      "lastModifiedByType": "User"
+    },
+    "type": "Microsoft.Authorization/policyAssignments"
+  },
+  {
+    "definitionVersion": "2.*.*",
+    "displayName": "Types de ressources non autorisés",
+    "enforcementMode": "Default",
+    "id": "/providers/Microsoft.Management/managementGroups/mg-orsane/providers/Microsoft.Authorization/policyAssignments/93fa926c4fae563eb9ca417e",
+    "instanceId": "00000000-0000-0000-0000-000000000000",
+    "metadata": {
+      "createdBy": "00000000-0000-0000-0000-000000000000",
+      "createdOn": "2026-11-25T20:16:09.7872049Z",
+      "parameterScopes": {},
+      "updatedBy": "00000000-0000-0000-0000-000000000000",
+      "updatedOn": "2026-11-28T20:20:26.5166044Z"
+    },
+    "name": "93fa926c4fae563eb9ca417e",
+    "nonComplianceMessages": [
+      {
+        "message": "Type de ressource interdit (coût de plusieurs centaines d'euros par mois). Exemption temporaire possible, à demander et documenter."
+      }
+    ],
+    "notScopes": [],
+    "overrides": [],
+    "parameters": {
+      "listOfResourceTypesNotAllowed": {
+        "value": [
+          "Microsoft.AVS/privateClouds",
+          "Microsoft.Batch/batchAccounts/pools",
+          "Microsoft.Fabric/capacities",
+          "Microsoft.HDInsight/clusters",
+          "Microsoft.HardwareSecurityModules/dedicatedHSMs",
+          "Microsoft.KeyVault/managedHSMs",
+          "Microsoft.Network/ddosProtectionPlans",
+          "Microsoft.Network/expressRouteCircuits",
+          "Microsoft.Sql/managedInstances",
+          "Microsoft.Synapse/workspaces/sqlPools",
+          "Microsoft.Databricks/workspaces"
+        ]
+      }
+    },
+    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/00000000-0000-0000-0000-000000000000",
+    "resourceSelectors": [],
+    "scope": "/providers/Microsoft.Management/managementGroups/mg-orsane",
+    "systemData": {
+      "createdAt": "2026-11-25T20:16:09.7413012Z",
+      "createdBy": "adm-thimote@tenant.onmicrosoft.com",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-11-28T20:20:26.4945421Z",
+      "lastModifiedBy": "adm-thimote@tenant.onmicrosoft.com",
+      "lastModifiedByType": "User"
+    },
+    "type": "Microsoft.Authorization/policyAssignments"
+  },
+  {
+    "definitionVersion": "1.0.*",
+    "displayName": "ini-orsane-tags",
+    "enforcementMode": "Default",
+    "id": "/providers/microsoft.management/managementgroups/mg-orsane/providers/Microsoft.Authorization/policyAssignments/66dec8ff29e95556b05ca26d",
+    "instanceId": "00000000-0000-0000-0000-000000000000",
+    "metadata": {
+      "createdBy": "00000000-0000-0000-0000-000000000000",
+      "createdOn": "2026-11-25T20:45:24.374453Z",
+      "parameterScopes": {},
+      "updatedBy": "00000000-0000-0000-0000-000000000000",
+      "updatedOn": "2026-11-25T20:59:19.1346764Z"
+    },
+    "name": "66dec8ff29e95556b05ca26d",
+    "nonComplianceMessages": [
+      {
+        "message": "Tag obligatoire manquant sur le resource group. Les 8 tags exigés : env, workload, owner, costCenter, saison, partie, dataClass, ttl."
+      }
+    ],
+    "notScopes": [],
+    "overrides": [],
+    "parameters": {},
+    "policyDefinitionId": "/providers/microsoft.management/managementgroups/mg-orsane/providers/Microsoft.Authorization/policySetDefinitions/1d1b5dbfd80957e0828aaa65",
+    "resourceSelectors": [],
+    "scope": "/providers/microsoft.management/managementgroups/mg-orsane",
+    "systemData": {
+      "createdAt": "2026-11-25T20:45:24.3064308Z",
+      "createdBy": "adm-thimote@tenant.onmicrosoft.com",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-11-25T20:59:19.0813132Z",
+      "lastModifiedBy": "adm-thimote@tenant.onmicrosoft.com",
+      "lastModifiedByType": "User"
+    },
+    "type": "Microsoft.Authorization/policyAssignments"
+  },
+  {
+    "definitionVersion": "1.*.*",
+    "displayName": "Emplacements autorisés",
+    "enforcementMode": "Default",
+    "id": "/providers/Microsoft.Management/managementGroups/mg-orsane/providers/Microsoft.Authorization/policyAssignments/480fe445b6205f75b87d12fb",
+    "instanceId": "00000000-0000-0000-0000-000000000000",
+    "metadata": {
+      "createdBy": "00000000-0000-0000-0000-000000000000",
+      "createdOn": "2026-11-25T19:56:17.0829294Z",
+      "parameterScopes": {},
+      "updatedBy": "00000000-0000-0000-0000-000000000000",
+      "updatedOn": "2026-11-25T20:52:02.2732528Z"
+    },
+    "name": "480fe445b6205f75b87d12fb",
+    "nonComplianceMessages": [
+      {
+        "message": "Région refusée. Régions autorisées : France Central, France South, West Europe, Sweden Central (IA uniquement)"
+      }
+    ],
+    "notScopes": [],
+    "overrides": [],
+    "parameters": {
+      "listOfAllowedLocations": {
+        "value": [
+          "francesouth",
+          "francecentral",
+          "swedencentral",
+          "westeurope"
+        ]
+      }
+    },
+    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/00000000-0000-0000-0000-000000000000",
+    "resourceSelectors": [],
+    "scope": "/providers/Microsoft.Management/managementGroups/mg-orsane",
+    "systemData": {
+      "createdAt": "2026-11-25T19:56:17.0530746Z",
+      "createdBy": "adm-thimote@tenant.onmicrosoft.com",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-11-25T20:52:02.2730707Z",
+      "lastModifiedBy": "adm-thimote@tenant.onmicrosoft.com",
+      "lastModifiedByType": "User"
+    },
+    "type": "Microsoft.Authorization/policyAssignments"
+  },
+  {
+    "definitionVersion": "1.*.*",
+    "displayName": "Emplacements autorisés pour les groupes de ressources",
+    "enforcementMode": "Default",
+    "id": "/providers/Microsoft.Management/managementGroups/mg-orsane/providers/Microsoft.Authorization/policyAssignments/0c7bd9f508c05ea0b0924cf4",
+    "instanceId": "00000000-0000-0000-0000-000000000000",
+    "metadata": {
+      "createdBy": "00000000-0000-0000-0000-000000000000",
+      "createdOn": "2026-11-25T19:58:55.6507921Z",
+      "parameterScopes": {},
+      "updatedBy": "00000000-0000-0000-0000-000000000000",
+      "updatedOn": "2026-11-25T20:55:59.2550961Z"
+    },
+    "name": "0c7bd9f508c05ea0b0924cf4",
+    "nonComplianceMessages": [
+      {
+        "message": "Région du resource group refusée. Régions autorisées : France Central, France South, West Europe, Sweden Central (IA uniquement)"
+      }
+    ],
+    "notScopes": [],
+    "overrides": [],
+    "parameters": {
+      "listOfAllowedLocations": {
+        "value": [
+          "swedencentral",
+          "francecentral",
+          "francesouth",
+          "westeurope"
+        ]
+      }
+    },
+    "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/00000000-0000-0000-0000-000000000000",
+    "resourceSelectors": [],
+    "scope": "/providers/Microsoft.Management/managementGroups/mg-orsane",
+    "systemData": {
+      "createdAt": "2026-11-25T19:58:55.6324855Z",
+      "createdBy": "adm-thimote@tenant.onmicrosoft.com",
+      "createdByType": "User",
+      "lastModifiedAt": "2026-11-25T20:55:59.2405687Z",
+      "lastModifiedBy": "adm-thimote@tenant.onmicrosoft.com",
+      "lastModifiedByType": "User"
+    },
+    "type": "Microsoft.Authorization/policyAssignments"
+  }
+]
