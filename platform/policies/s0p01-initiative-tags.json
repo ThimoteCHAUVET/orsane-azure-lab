@@ -1,0 +1,119 @@
+{
+  "description": "",
+  "displayName": "ini-orsane-tags",
+  "id": "/providers/microsoft.management/managementgroups/mg-orsane/providers/Microsoft.Authorization/policySetDefinitions/1d1b5dbfd80957e0828aaa65",
+  "metadata": {
+    "category": "",
+    "createdBy": "00000000-0000-0000-0000-000000000000",
+    "createdOn": "2026-11-25T20:41:29.9648396Z",
+    "updatedBy": null,
+    "updatedOn": null
+  },
+  "name": "1d1b5dbfd80957e0828aaa65",
+  "parameters": {},
+  "policyDefinitionGroups": [],
+  "policyDefinitions": [
+    {
+      "definitionVersion": "1.0.*",
+      "groupNames": [],
+      "parameters": {
+        "tagName": {
+          "value": "env"
+        }
+      },
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/00000000-0000-0000-0000-000000000000",
+      "policyDefinitionReferenceId": "Require a tag on resource groups_1"
+    },
+    {
+      "definitionVersion": "1.0.*",
+      "groupNames": [],
+      "parameters": {
+        "tagName": {
+          "value": "workload"
+        }
+      },
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/00000000-0000-0000-0000-000000000000",
+      "policyDefinitionReferenceId": "Require a tag on resource groups_2"
+    },
+    {
+      "definitionVersion": "1.0.*",
+      "groupNames": [],
+      "parameters": {
+        "tagName": {
+          "value": "owner"
+        }
+      },
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/00000000-0000-0000-0000-000000000000",
+      "policyDefinitionReferenceId": "Require a tag on resource groups_3"
+    },
+    {
+      "definitionVersion": "1.0.*",
+      "groupNames": [],
+      "parameters": {
+        "tagName": {
+          "value": "costCenter"
+        }
+      },
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/00000000-0000-0000-0000-000000000000",
+      "policyDefinitionReferenceId": "Require a tag on resource groups_4"
+    },
+    {
+      "definitionVersion": "1.0.*",
+      "groupNames": [],
+      "parameters": {
+        "tagName": {
+          "value": "saison"
+        }
+      },
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/00000000-0000-0000-0000-000000000000",
+      "policyDefinitionReferenceId": "Require a tag on resource groups_5"
+    },
+    {
+      "definitionVersion": "1.0.*",
+      "groupNames": [],
+      "parameters": {
+        "tagName": {
+          "value": "partie"
+        }
+      },
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/00000000-0000-0000-0000-000000000000",
+      "policyDefinitionReferenceId": "Require a tag on resource groups_6"
+    },
+    {
+      "definitionVersion": "1.0.*",
+      "groupNames": [],
+      "parameters": {
+        "tagName": {
+          "value": "dataClass"
+        }
+      },
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/00000000-0000-0000-0000-000000000000",
+      "policyDefinitionReferenceId": "Require a tag on resource groups_7"
+    },
+    {
+      "definitionVersion": "1.0.*",
+      "groupNames": [],
+      "parameters": {
+        "tagName": {
+          "value": "ttl"
+        }
+      },
+      "policyDefinitionId": "/providers/Microsoft.Authorization/policyDefinitions/00000000-0000-0000-0000-000000000000",
+      "policyDefinitionReferenceId": "Require a tag on resource groups_8"
+    }
+  ],
+  "policyType": "Custom",
+  "systemData": {
+    "createdAt": "2026-11-25T20:41:29.9213577Z",
+    "createdBy": "adm-thimote@tenant.onmicrosoft.com",
+    "createdByType": "User",
+    "lastModifiedAt": "2026-11-25T20:41:29.9213577Z",
+    "lastModifiedBy": "adm-thimote@tenant.onmicrosoft.com",
+    "lastModifiedByType": "User"
+  },
+  "type": "Microsoft.Authorization/policySetDefinitions",
+  "version": "1.0.0",
+  "versions": [
+    "1.0.0"
+  ]
+}
