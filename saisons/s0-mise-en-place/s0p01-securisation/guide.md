@@ -40,8 +40,6 @@ Les documents qui vont avec : [comptes et rôles](../../../docs/securite/comptes
 2. Active le compte sans mot de passe et valide dans Authenticator.
 3. Sur la même page, génère un code de récupération et note-le sur papier.
 
-Pas de capture ici, c'est une page perso.
-
 ### Pourquoi ce réglage
 
 Le compte qui a créé l'abonnement, c'est un compte Microsoft grand public, pas un compte du tenant. Les règles que tu vas poser dans Entra ne s'appliquent pas vraiment à lui, et pourtant il a tous les droits : facturation, Global Admin, Owner. Sans mot de passe, il n'y a plus rien à voler par phishing. Le code de récupération, c'est ta seule porte de secours si tu perds ton téléphone, Microsoft ne pourra pas t'aider.
