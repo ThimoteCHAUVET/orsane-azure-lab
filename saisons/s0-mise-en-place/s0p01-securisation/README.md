@@ -17,7 +17,9 @@ Pour que ce soit réussi :
 - [x] Un utilisateur ne peut ni inscrire d'application ni consentir seul, et toute nouvelle attribution de rôle déclenche une alerte
 
 ## Ce que j'ai construit
-<!-- À écrire par moi : 5 à 10 lignes. -->
+Au départ, l'abonnement tournait avec un seul compte, mon compte Microsoft perso, qui avait tous les droits. J'ai séparé les usages en quatre : un compte pour le quotidien qui ne peut que lire, un compte d'admin protégé par une passkey sur mon téléphone, et deux comptes d'urgence qui ne dépendent pas du tout du téléphone (une passkey Windows Hello sur le PC et une autre dans Bitwarden pour chacun).
+
+J'ai fermé les réglages trop ouverts de l'annuaire (inscription d'applis, consentement, invités) et coupé le SMS. Côté Azure, j'ai créé le management group `mg-orsane`, rangé l'abonnement dedans et posé des policies qui refusent les mauvaises régions, les grosses VM, les services hors de prix et les resource groups sans tags. Il y a aussi un budget de 30 € par mois, une alerte d'anomalie, et des alertes quand quelqu'un se donne des droits, supprime un lock ou crée une VM.
 
 👉 Le pas-à-pas avec captures : [guide.md](guide.md)
 
@@ -33,22 +35,32 @@ Pour que ce soit réussi :
 | 7. Tenant durci et alerte sur les attributions de rôles | [02a](captures/02a-user-settings.png), [02b](captures/02b-user-consent.png), [13d](captures/13d-alert-rules.png), [15](captures/15-alerte-attribution-recue.png) | ✅ Inscription d'applications et d'agent identity blueprints fermée, consentement interdit, alerte reçue |
 
 ## Ce qui a coincé et comment je l'ai résolu
-<!-- À écrire par moi. Aide-mémoire de ce qui s'est passé (à reformuler, à trier, à compléter) :
-- passkeys enregistrées par Windows Hello ou Google Password Manager au lieu de Bitwarden ou d'Authenticator ;
-- extension Bitwarden à régler sur le serveur bitwarden.eu ;
-- service préféré des passkeys sur Android à mettre sur Authenticator ;
-- boucle de connexion résolue par « Utiliser mon mot de passe » ;
-- ancien management group mg-lab : élévation d'accès, reconnexion, Owner temporaire à la racine pour déplacer l'abonnement ;
-- assignations de policies créées en mode Enroll : rien n'était bloqué ;
-- resource providers Microsoft.Insights et Microsoft.AlertsManagement non enregistrés ;
-- e-mail d'ajout à l'action group à accepter avant de recevoir les alertes ;
-- types interdits voisins choisis par erreur, message de non-conformité perdu en modifiant l'assignation ;
-- volet « Errors » vide après un refus de policy : détail retrouvé dans l'Activity log ou en Azure CLI ;
-- domaine onmicrosoft.com qui trahit l'adresse personnelle : masqué partout ;
-- un action group « RecommendedAlertRules-AG-1 » créé automatiquement, gardé. -->
+Les passkeys m'ont pris beaucoup plus de temps que prévu. Pour les comptes d'urgence, je voulais les enregistrer dans Bitwarden, mais Windows les mettait à chaque fois dans Windows Hello sans me demander. En plus, l'extension Bitwarden refusait de se connecter : mon compte est sur le serveur européen et il fallait choisir `bitwarden.eu` dans l'extension. Au final, j'ai gardé les deux sur chaque compte, une Windows Hello et une Bitwarden, et c'est même mieux comme ça.
+
+Même genre de souci sur le compte admin : mon téléphone Android a rangé la passkey dans Google Password Manager. Je ne voulais pas qu'un compte admin dépende de mon compte Google. J'ai mis Authenticator comme service de passkeys par défaut dans les réglages d'Android, supprimé l'ancienne et recommencé. À un moment, je tournais en rond sur un écran « Aucune connexion disponible ». La sortie, c'était « Utiliser mon mot de passe » puis valider la notif.
+
+Mon tenant n'était pas vide. Il traînait un vieux management group `mg-lab` avec l'abonnement dedans, et je n'arrivais pas à déplacer l'abonnement. Il a fallu activer l'élévation d'accès, se déconnecter et se reconnecter (sinon le bouton reste grisé), se mettre Owner à la racine le temps du ménage, puis tout retirer.
+
+Le plus vicieux : j'ai créé un resource group en East US sans aucun tag et ça a marché. Mes policies étaient en mode « Enroll », qui ne bloque rien tant qu'on n'a pas inscrit de périmètre. Je les ai passées en « Enabled » et là les refus sont arrivés.
+
+Plus petit, mais ça bloque quand même :
+- l'action group ne voulait pas se créer, l'abonnement n'avait jamais enregistré `Microsoft.Insights` ;
+- les alertes arrivaient sur l'appli mobile mais pas par mail, je n'avais pas accepté le mail d'ajout à l'action group ;
+- en relisant mes exports JSON, j'ai vu que j'avais coché deux mauvais types dans la liste des ressources interdites (des types qui ont presque le même nom), et que le message d'erreur d'une policy avait sauté quand je l'ai modifiée ;
+- après un refus, le volet « Errors » du portail était vide. Le détail était dans l'Activity log.
+
+Et j'ai remarqué tard que mon domaine `…onmicrosoft.com` contenait mon adresse mail perso. Depuis, je le masque partout, captures comme exports.
 
 ## Ce que j'ai appris
-<!-- À écrire par moi : 5 lignes maximum. -->
+Global Admin et Owner, ce n'est pas la même chose : l'un gère l'annuaire, l'autre les ressources Azure, et passer de l'un à l'autre demande une élévation d'accès qu'on retire tout de suite après.
+
+Un budget ne coupe rien. Il prévient, avec un jour de retard en plus.
+
+Il faut deux policies pour les régions, parce que « Allowed locations » ne regarde pas les resource groups.
+
+Toujours relire ce qu'on a configuré, en ligne de commande ou dans un export. C'est comme ça que j'ai trouvé mes erreurs.
+
+Un compte d'urgence qu'on n'a jamais testé ne sert à rien.
 
 ## Coût
 0 €. Aucune ressource facturée à l'heure ; le groupe de test a été supprimé le jour même et les plans Defender payants sont restés désactivés.
