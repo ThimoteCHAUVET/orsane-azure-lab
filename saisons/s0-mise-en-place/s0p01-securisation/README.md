@@ -49,7 +49,6 @@ Plus petit, mais ça bloque quand même :
 - en relisant mes exports JSON, j'ai vu que j'avais coché deux mauvais types dans la liste des ressources interdites (des types qui ont presque le même nom), et que le message d'erreur d'une policy avait sauté quand je l'ai modifiée ;
 - après un refus, le volet « Errors » du portail était vide. Le détail était dans l'Activity log.
 
-Et j'ai remarqué tard que mon domaine `…onmicrosoft.com` contenait mon adresse mail perso. Depuis, je le masque partout, captures comme exports.
 
 ## Ce que j'ai appris
 Global Admin et Owner, ce n'est pas la même chose : l'un gère l'annuaire, l'autre les ressources Azure, et passer de l'un à l'autre demande une élévation d'accès qu'on retire tout de suite après.
