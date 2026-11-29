@@ -399,7 +399,7 @@ Le journal d'activité note chaque action d'administration, et les alertes dessu
    az role assignment list --scope $SUB --include-inherited -o table
    az policy assignment list --scope $MG --query "[].{nom:displayName, mode:enforcementMode}" -o table
    ```
-4. Exporte. Les fichiers bruts restent sur ton PC, dans `exports-bruts/`, que Git ignore :
+4. Exporte. Les fichiers bruts restent sur ton PC :
    ```bash
    az policy assignment list --scope $MG > s0p01-assignations-brut.json
    az policy set-definition list --management-group mg-orsane --query "[?policyType=='Custom'].{nom:name, affiche:displayName}" -o table
