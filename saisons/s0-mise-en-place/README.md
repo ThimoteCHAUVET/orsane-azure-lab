@@ -7,4 +7,4 @@
 ## Les parties
 | Partie | La mission en une ligne | État |
 |---|---|---|
-| [S0P01 – Sécuriser le tenant et l'abonnement](s0p01-securisation/) | Personne ne vole le compte, personne ne fait exploser la facture | 🟨 en cours |
+| [S0P01 – Sécuriser le tenant et l'abonnement](s0p01-securisation/) | Personne ne vole le compte, personne ne fait exploser la facture | ✅ validée |
