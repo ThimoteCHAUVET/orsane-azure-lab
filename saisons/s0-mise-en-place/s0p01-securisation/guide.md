@@ -5,7 +5,7 @@ Voilà comment j'ai sécurisé mon tenant et mon abonnement Azure avant d'y dép
 Quelques remarques avant de commencer :
 - J'ai fait tout ça en novembre 2026. Le portail Azure et le centre d'administration Entra changent souvent, donc certains noms de menus peuvent avoir bougé.
 - Mes comptes s'appellent `thimote.chauvet` et `adm-thimote` : remplace par les tiens.
-- `<tenant>`, c'est ton domaine `…onmicrosoft.com`. Masque-le sur tes captures. Chez moi, il était fabriqué à partir de mon adresse mail perso, et je ne l'ai compris qu'à la fin.
+- `<tenant>`, c'est ton domaine `…onmicrosoft.com`.
 
 Il te faut un abonnement Azure Pay-As-You-Go avec son tenant Entra ID Free, Microsoft Authenticator sur ton téléphone, un PC Windows avec Windows Hello, et un compte Bitwarden gratuit. Compte une huitaine d'heures. Ça ne coûte rien.
 
