@@ -3,7 +3,7 @@
 Voilà comment j'ai sécurisé mon tenant et mon abonnement Azure avant d'y déployer quoi que ce soit, dans l'ordre où je l'ai fait, avec les endroits où je me suis planté.
 
 Quelques remarques avant de commencer :
-- J'ai fait tout ça en novembre 2026. Le portail Azure et le centre d'administration Entra changent souvent, donc certains noms de menus peuvent avoir bougé. J'ai mis un ⚠️ là où je ne suis pas sûr du libellé exact.
+- J'ai fait tout ça en novembre 2026. Le portail Azure et le centre d'administration Entra changent souvent, donc certains noms de menus peuvent avoir bougé.
 - Mes comptes s'appellent `thimote.chauvet` et `adm-thimote` : remplace par les tiens.
 - `<tenant>`, c'est ton domaine `…onmicrosoft.com`. Masque-le sur tes captures. Chez moi, il était fabriqué à partir de mon adresse mail perso, et je ne l'ai compris qu'à la fin.
 
@@ -36,7 +36,7 @@ Les documents qui vont avec : [comptes et rôles](../../../docs/securite/comptes
 
 ## 1. Protéger le compte perso
 
-1. Va sur account.microsoft.com > Sécurité > ⚠️ Options de connexion avancées.
+1. Va sur account.microsoft.com > Sécurité > Options de connexion avancées.
 2. Active le compte sans mot de passe et valide dans Authenticator.
 3. Sur la même page, génère un code de récupération et note-le sur papier.
 
@@ -125,7 +125,7 @@ Le SMS et l'appel vocal, je les coupe parce que c'est ce qui se pirate le plus f
 
 1. Entra ID > Users > New user > Create new user : `adm-thimote`, mot de passe généré et rangé dans Bitwarden.
 2. Entra ID > Roles & admins > Global Administrator > Add assignments > `adm-thimote`.
-3. Sur le téléphone Android, avant tout : Paramètres > ⚠️ Mots de passe, clés d'accès et saisie automatique > Service préféré : Microsoft Authenticator.
+3. Sur le téléphone Android, avant tout : Paramètres > Mots de passe, clés d'accès et saisie automatique > Service préféré : Microsoft Authenticator.
 4. En navigation privée, va sur mysignins.microsoft.com/security-info avec `adm-thimote`. Change le mot de passe et ajoute Authenticator (notification).
 5. Ajouter une méthode de connexion > Clé d'accès dans Microsoft Authenticator, et suis les étapes sur le téléphone.
 
@@ -149,7 +149,7 @@ Avoir un compte admin séparé du compte de tous les jours, ça limite les dég�
 
 1. Crée `bg-01` et `bg-02` comme le compte admin, avec Global Administrator. Aucun rôle Azure.
 2. Prépare Bitwarden dans Edge, où il n'y a que l'extension Bitwarden :
-   - si ton compte Bitwarden est en Europe, choisis le serveur ⚠️ bitwarden.eu dans l'extension, sinon la connexion échoue ;
+   - si ton compte Bitwarden est en Europe, choisis le serveur bitwarden.eu dans l'extension, sinon la connexion échoue ;
    - coche le réglage qui propose d'enregistrer les passkeys ;
    - crée un identifiant par compte.
 3. Première connexion de `bg-01` sur mysignins.microsoft.com/security-info. Mets un mot de passe de 64 caractères généré par Bitwarden et enregistre-le tout de suite. Si on te propose Authenticator, passe.
@@ -195,7 +195,7 @@ Un compte d'urgence qu'on n'a jamais testé ne marchera pas le jour où on en a 
 
 1. Entra ID > Users > New user : `thimote.chauvet`, aucun rôle Entra.
 2. Première connexion en navigation privée sur mysignins.microsoft.com/security-info : nouveau mot de passe, Authenticator, puis une clé d'accès dans Authenticator.
-3. Pour ne plus confondre ce compte avec mon compte perso dans les listes, j'ai changé le nom affiché du compte perso dans le tenant : Users > le compte > Properties > ⚠️ crayon de la partie Identity > `Thimoté Chauvet (perso)`.
+3. Pour ne plus confondre ce compte avec mon compte perso dans les listes, j'ai changé le nom affiché du compte perso dans le tenant : Users > le compte > Properties > crayon de la partie Identity > `Thimoté Chauvet (perso)`.
 
 ![Méthodes du compte du quotidien](captures/17-methodes-quotidien.png)
 
@@ -213,7 +213,7 @@ C'est le compte que j'utilise tout le temps, donc celui qui a le plus de chances
    - Hierarchy Settings Administrator si tu n'as que les réglages à faire ;
    - Owner, temporairement, s'il faut déplacer l'abonnement depuis un ancien management group (c'était mon cas).
    Reconnecte-toi encore.
-4. Ouvre `mg-orsane` > ⚠️ Add subscription > `sub-orsane-lab-001`. Supprime l'ancien management group quand il est vide.
+4. Ouvre `mg-orsane` > Add subscription > `sub-orsane-lab-001`. Supprime l'ancien management group quand il est vide.
 5. Sur la page Management groups (la liste, pas le Tenant Root Group), onglet Settings : management group par défaut `mg-orsane`, et la permission pour créer des management groups activée.
 6. `mg-orsane` > Access control (IAM) > Add role assignment > Owner (onglet Privileged administrator roles) > `adm-thimote`.
 7. Retire le rôle donné en haut, puis remets l'élévation sur No.
@@ -343,7 +343,7 @@ Ce resource group garde ce qui doit durer, comme l'action group et les alertes. 
    - onglet Notifications : type Email/SMS message/Push/Voice, nom `notif-email-push`, Email (ton adresse) et Azure app Push Notifications (le compte du quotidien).
 3. Accepte le mail « You've been added to an Azure Monitor action group ».
 4. Cost Management, sur l'abonnement > Budgets > Add : `budget-orsane-lab-mensuel`, mensuel, 30. Alertes à 50, 80 et 100 % du réel et à 100 % de la prévision, vers l'action group et ton adresse.
-5. Cost Management > Cost alerts > ⚠️ Add > type Anomaly > ton adresse.
+5. Cost Management > Cost alerts > Add > type Anomaly > ton adresse.
 
 Piège : l'action group refusait de se créer avec un message sur « microsoft.insights ». Mon vieil abonnement n'avait jamais utilisé Azure Monitor, il fallait faire l'étape 1.
 
@@ -387,7 +387,7 @@ Le journal d'activité note chaque action d'administration, et les alertes dessu
 
 ## 16. Relire et exporter en ligne de commande
 
-1. Ouvre Cloud Shell (l'icône `>_` du portail), en Bash, avec ⚠️ « No storage account required ».
+1. Ouvre Cloud Shell (l'icône `>_` du portail), en Bash, avec « No storage account required ».
 2. Prépare deux variables :
    ```bash
    MG=/providers/Microsoft.Management/managementGroups/mg-orsane
