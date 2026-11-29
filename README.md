@@ -6,7 +6,7 @@ Ce lab simule le système d'information de la Banque Orsane, une banque régiona
 
 Chaque **partie** est une mission que j'ai réalisée moi-même : j'y documente mes choix, mes preuves et ce que j'ai appris.
 
-📺 YouTube : *(lien à ajouter)* · 🏦 [La banque et son histoire](docs/entreprise/banque-orsane.md)
+📺 YouTube : à venir · 🏦 [La banque et son histoire](docs/entreprise/banque-orsane.md)
 
 ## Les saisons
 
@@ -20,14 +20,11 @@ Chaque **partie** est une mission que j'ai réalisée moi-même : j'y documente 
 
 La suite sera décidée après la saison 4.
 
-<!-- Quand une saison démarre : mettre un lien vers saisons/sX-.../README.md et remplacer « à venir » par « en cours », puis par « terminée ». -->
-
 ## Avancement des parties
 
 | Code | Partie | Épisode | État |
 |---|---|---|---|
 | S0P01 | [Sécuriser le tenant et l'abonnement avant tout déploiement](saisons/s0-mise-en-place/s0p01-securisation/) | – | ✅ validée |
-<!-- Ajouter une ligne quand une partie démarre. État : 🟨 en cours · ✅ validée -->
 
 ## Comment chaque partie est documentée
 
