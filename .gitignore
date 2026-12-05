@@ -11,15 +11,28 @@
 *.local.bicepparam
 kubeconfig*
 .azure/
+
 # Terraform
 *.tfstate
 *.tfstate.*
 .terraform/
 *.tfvars
 crash.log
+
 # Exports non anonymisés
 captures-brutes/
 exports-bruts/
 *.har
 *.pcap
 *.pcapng
+
+# Python (applications d'exemple, scripts)
+.venv/
+__pycache__/
+*.pyc
+
+# Fichiers parasites de Windows, macOS et WSL
+Thumbs.db
+desktop.ini
+.DS_Store
+*:Zone.Identifier
