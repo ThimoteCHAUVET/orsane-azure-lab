@@ -1,0 +1,78 @@
+name: destroy
+
+on:
+  workflow_dispatch:
+    inputs:
+      simulation:
+        description: "Simulation : afficher ce qui serait supprimé, sans rien supprimer"
+        type: boolean
+        default: true
+  schedule:
+    - cron: "17 2 * * *"
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: destroy
+  cancel-in-progress: false
+
+jobs:
+  destroy:
+    name: Détruire les resource groups non permanents
+    runs-on: ubuntu-latest
+    environment: lab
+    steps:
+      - name: Connexion à Azure par OIDC
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Suppression des resource groups dont le ttl n'est pas permanent
+        env:
+          EVENEMENT: ${{ github.event_name }}
+          SIMULATION: ${{ inputs.simulation }}
+        run: |
+          set -euo pipefail
+
+          if [ "$EVENEMENT" = "schedule" ] || [ "$SIMULATION" = "false" ]; then
+            MODE="réel"
+          else
+            MODE="simulation"
+          fi
+
+          A_SUPPRIMER=$(az group list --query "[?tags.ttl && tags.ttl != 'permanent'].name" -o tsv)
+          SANS_TTL=$(az group list --query "[?!tags.ttl].name" -o tsv)
+
+          {
+            echo "## Destruction : mode $MODE"
+            echo ""
+            echo "Déclencheur : $EVENEMENT"
+            echo ""
+            echo "### Resource groups à supprimer"
+            if [ -z "$A_SUPPRIMER" ]; then echo "Aucun."; else for rg in $A_SUPPRIMER; do echo "- $rg"; done; fi
+            echo ""
+            echo "### Ignorés car sans tag ttl"
+            if [ -z "$SANS_TTL" ]; then echo "Aucun."; else for rg in $SANS_TTL; do echo "- $rg"; done; fi
+            echo ""
+          } >> "$GITHUB_STEP_SUMMARY"
+
+          if [ "$MODE" = "simulation" ]; then
+            echo "Simulation : rien n'a été supprimé." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          ECHECS=0
+          echo "### Résultat" >> "$GITHUB_STEP_SUMMARY"
+          for rg in $A_SUPPRIMER; do
+            if az group delete --name "$rg" --yes; then
+              echo "- $rg supprimé" >> "$GITHUB_STEP_SUMMARY"
+            else
+              echo "- $rg : échec de la suppression" >> "$GITHUB_STEP_SUMMARY"
+              ECHECS=1
+            fi
+          done
+          exit $ECHECS

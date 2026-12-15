@@ -1,0 +1,31 @@
+name: deploy
+
+on:
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  deploy:
+    name: Créer le resource group de test
+    runs-on: ubuntu-latest
+    environment: lab
+    steps:
+      - name: Connexion à Azure par OIDC
+        uses: azure/login@v3
+        with:
+          client-id: ${{ secrets.AZURE_CLIENT_ID }}
+          tenant-id: ${{ secrets.AZURE_TENANT_ID }}
+          subscription-id: ${{ secrets.AZURE_SUBSCRIPTION_ID }}
+
+      - name: Création de rg-s0p02-test-frc-001
+        run: |
+          az group create \
+            --name rg-s0p02-test-frc-001 \
+            --location francecentral \
+            --tags env=test workload=pipeline owner=infra-cloud costCenter=dsi-infra-cloud \
+                   saison=S0 partie=S0P02 dataClass=interne ttl=$(date +%F) \
+            -o none
+          echo "Resource group rg-s0p02-test-frc-001 créé, ttl=$(date +%F)" >> "$GITHUB_STEP_SUMMARY"
