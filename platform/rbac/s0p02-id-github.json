@@ -1,0 +1,25 @@
+{
+  "date": "2026-12-17",
+  "identite": {
+    "Name": "id-github-shared-frc-001",
+    "Location": "francecentral",
+    "ResourceGroupName": "rg-platform-shared-frc-001",
+    "ClientId": "00000000-0000-0000-0000-000000000000",
+    "PrincipalId": "00000000-0000-0000-0000-000000000000",
+    "TenantId": "00000000-0000-0000-0000-000000000000",
+    "Tags": null
+  },
+  "federatedCredentials": {
+    "Name": "fc-github-env-lab",
+    "Issuer": "https://token.actions.githubusercontent.com",
+    "Subject": "repo:ThimoteCHAUVET@146338922/orsane-azure-lab@1463991704:environment:lab",
+    "Audience": [
+      "api://AzureADTokenExchange"
+    ]
+  },
+  "roleAssignments": {
+    "RoleDefinitionName": "Contributor",
+    "Scope": "/subscriptions/00000000-0000-0000-0000-000000000000",
+    "ObjectType": "ServicePrincipal"
+  }
+}
