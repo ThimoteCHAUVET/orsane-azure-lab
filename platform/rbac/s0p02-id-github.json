@@ -7,7 +7,16 @@
     "ClientId": "00000000-0000-0000-0000-000000000000",
     "PrincipalId": "00000000-0000-0000-0000-000000000000",
     "TenantId": "00000000-0000-0000-0000-000000000000",
-    "Tags": null
+    "Tags": {
+      "env": "shared",
+      "workload": "platform",
+      "owner": "infra-cloud",
+      "costCenter": "dsi-infra-cloud",
+      "saison": "S0",
+      "partie": "S0P02",
+      "dataClass": "interne",
+      "ttl": "permanent"
+    }
   },
   "federatedCredentials": {
     "Name": "fc-github-env-lab",
