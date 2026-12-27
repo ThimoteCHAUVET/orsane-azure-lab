@@ -25,6 +25,7 @@ $SUB = "/subscriptions/$((Get-AzContext).Subscription.Id)"
 | Me connecter | `az login` | `Connect-AzAccount` | Ouvre une page de connexion et garde le jeton dans le profil. Dans Cloud Shell, on est déjà connecté. |
 | Voir l'abonnement actif | `az account show -o table` | `Get-AzContext` | `account` = l'abonnement, `show` = afficher. `-o table` donne un tableau lisible au lieu du JSON. `Get-AzContext` montre le compte, le tenant et l'abonnement utilisés. |
 | Changer d'abonnement | `az account set --subscription sub-orsane-lab-001` | `Set-AzContext -Subscription sub-orsane-lab-001` | `set` change l'abonnement sur lequel les commandes suivantes vont agir. On peut donner son nom ou son ID. |
+| Me déconnecter | `az logout` | `Disconnect-AzAccount` | Efface le jeton gardé sur le poste. À faire dès que j'ai fini : tant qu'il est là, n'importe quel programme lancé sous mon compte peut s'en servir. |
 | Récupérer l'ID de l'abonnement | `az account show --query id -o tsv` | `(Get-AzContext).Subscription.Id` | `--query id` ne garde que le champ `id`. `-o tsv` le sort en texte brut, sans guillemets, pour pouvoir le réutiliser. En PowerShell, on lit la propriété `Subscription.Id` de l'objet renvoyé. |
 
 ## Management groups
@@ -39,6 +40,14 @@ $SUB = "/subscriptions/$((Get-AzContext).Subscription.Id)"
 |---|---|---|---|
 | Lister les rôles donnés sur le management group | `az role assignment list --scope $MG -o table` | `Get-AzRoleAssignment -Scope $MG` | `role assignment` = une attribution de rôle (qui, quel rôle, où). `--scope` dit où regarder. Sans autre option, la CLI montre les attributions posées à cet endroit. |
 | Lister les rôles sur l'abonnement, hérités compris | `az role assignment list --scope $SUB --include-inherited -o table` | `Get-AzRoleAssignment -Scope $SUB` | `--include-inherited` ajoute les rôles donnés plus haut (sur `mg-orsane`) qui descendent jusqu'à l'abonnement. PowerShell les montre déjà par défaut. |
+| Voir les rôles d'une seule identité | `az role assignment list --assignee <principalId> --all -o table` | `Get-AzRoleAssignment -ObjectId $id.PrincipalId` | `--assignee` et `-ObjectId` filtrent sur qui a reçu le rôle. Le `principalId` est l'ID de l'objet qui porte les rôles, à ne pas confondre avec le `clientId`. `--all` cherche dans tout l'abonnement, pas seulement à sa racine. |
+
+## Managed identities
+
+| Ce que je veux faire | Azure CLI (Bash) | Azure PowerShell | Explication |
+|---|---|---|---|
+| Voir une identité | `az identity show --resource-group rg-platform-shared-frc-001 --name id-github-shared-frc-001` | `$id = Get-AzUserAssignedIdentity -ResourceGroupName rg-platform-shared-frc-001 -Name id-github-shared-frc-001` | `identity` = une user-assigned managed identity. On y lit le `clientId` (pour se connecter), le `principalId` (pour les rôles) et les tags. En PowerShell, je la range dans `$id` pour réutiliser ses propriétés. |
+| Voir à qui elle fait confiance | `az identity federated-credential list --resource-group rg-platform-shared-frc-001 --identity-name id-github-shared-frc-001` | `Get-AzFederatedIdentityCredential -ResourceGroupName rg-platform-shared-frc-001 -IdentityName id-github-shared-frc-001` | Une *federated credential* dit quel jeton extérieur est accepté : `issuer` (qui l'a émis), `subject` (pour quel repo et quel environment), `audiences` (à qui il est destiné). |
 
 ## Azure Policy
 
@@ -56,6 +65,9 @@ $SUB = "/subscriptions/$((Get-AzContext).Subscription.Id)"
 | Voir un resource group (région, tags) | `az group show --name rg-platform-shared-frc-001` | `Get-AzResourceGroup -Name rg-platform-shared-frc-001` | `group` = resource group. La sortie montre sa région (`location`) et ses tags. |
 | Créer un resource group avec ses tags | `az group create --name <nom> --location francecentral --tags env=test workload=s0p01 ...` | `New-AzResourceGroup -Name <nom> -Location francecentral -Tag @{env='test'; workload='s0p01'}` | `--location` = la région. `--tags` prend des paires `clé=valeur` séparées par des espaces. En PowerShell, les tags s'écrivent comme une table `@{clé='valeur'; …}`. Sans les 8 tags, ma policy refuse. |
 | Supprimer un resource group | `az group delete --name <nom>` | `Remove-AzResourceGroup -Name <nom>` | Supprime le groupe et tout ce qu'il contient. La commande demande confirmation. Un lock CanNotDelete la bloque. |
+| Le supprimer sans confirmation, dans un script | `az group delete --name <nom> --yes` | `Remove-AzResourceGroup -Name <nom> -Force` | `--yes` et `-Force` sautent la question. Indispensable dans un workflow, où personne ne peut répondre. À éviter à la main. |
+| Trouver les groupes à détruire | `az group list --query "[?tags.ttl && tags.ttl != 'permanent'].name" -o tsv` | `Get-AzResourceGroup \| Where-Object { $_.Tags.ttl -and $_.Tags.ttl -ne 'permanent' }` | `[? … ]` garde seulement ce qui répond à la condition. `tags.ttl` tout seul veut dire « le tag existe », `&&` veut dire « et », `!=` « différent de ». Sans la première partie, un groupe sans tag serait pris aussi. |
+| Trouver les groupes sans tag `ttl` | `az group list --query "[?!tags.ttl].name" -o tsv` | `Get-AzResourceGroup \| Where-Object { -not $_.Tags.ttl }` | `!` inverse la condition : on garde ceux où le tag manque. |
 | Lister les locks d'un resource group | `az lock list --resource-group rg-platform-shared-frc-001 -o table` | `Get-AzResourceLock -ResourceGroupName rg-platform-shared-frc-001` | `level` vaut `CanNotDelete` (affiché « Delete » au portail) ou `ReadOnly`. |
 
 ## Resource providers
@@ -113,8 +125,17 @@ sed -E \
 
 Deux remplacements. Le premier cherche tout ce qui a la forme d'un GUID (8-4-4-4-12 caractères) et le remplace par des zéros. Le second remplace tout ce qui suit un `@` par un domaine fictif. En sed, `s/…/…/g` veut dire « remplacer partout », `-E` active les expressions régulières étendues et `-e` enchaîne plusieurs règles. Le fichier brut n'est pas modifié.
 
+Un piège en PowerShell avec les tags d'une managed identity : la propriété s'appelle `Tag`, au singulier, et `ConvertTo-Json` la sort vide. Il faut passer par sa propre conversion :
+
+```powershell
+$tags = $id.Tag.ToJsonString() | ConvertFrom-Json
+```
+
+`ToJsonString()` transforme l'objet en texte JSON, et `ConvertFrom-Json` en refait un objet normal, qu'on peut ranger dans l'export.
+
 ## Petits réflexes
 
 - `-o table` en Azure CLI pour lire, la sortie par défaut (JSON) pour exporter.
 - `--query` (Azure CLI) et `Select-Object` (PowerShell) pour ne garder que les colonnes utiles.
+- `-o none` dans un workflow : la commande n'affiche rien, donc aucun ID ne finit dans un journal public.
 - Dans Cloud Shell sans stockage, les fichiers disparaissent à la fermeture : on les télécharge avant.

@@ -18,7 +18,7 @@ Un nom doit dire ce qu'est la ressource sans qu'on ait besoin de l'ouvrir. Je su
 | `region` | Région Azure | `frc` (France Central, principale), `weu` (West Europe, secours), `frs` (France South, région jumelle de France Central, à accès restreint : seulement pour une reprise en France, après accord de Microsoft), `swc` (Sweden Central, seulement pour les modèles d'IA absents de France Central) |
 | `nnn` | Numéro d'ordre | `001`, `002`… Le `-002` sert aussi au second déploiement de test de l'IaC |
 
-Tout est en minuscules, avec des tirets, sans accents ni espaces.
+Tout est en minuscules, avec des tirets, sans accents ni espaces. Attention aux tirets bas : Azure les accepte sans rien dire sur beaucoup de ressources. J'ai dû recréer une identité à cause de ça.
 
 Exemples : `rg-platform-shared-frc-001`, `vnet-hub-prod-frc-001`, `nsg-web-prod-frc-001`, `kv-orsane-prod-frc-001`, `log-platform-prod-frc-001`, `ag-platform-shared-frc-001`.
 
@@ -42,6 +42,8 @@ Exemples : `rg-platform-shared-frc-001`, `vnet-hub-prod-frc-001`, `nsg-web-prod-
 | Virtual machine | `vm` | `vm-web-prd-01` |
 | Storage account | `st` | `storsaneged001` |
 | Key Vault | `kv` | `kv-orsane-prod-frc-001` |
+| User-assigned managed identity | `id` | `id-github-shared-frc-001` |
+| Federated credential | `fc` | `fc-github-env-lab` |
 | Log Analytics workspace | `log` | `log-platform-prod-frc-001` |
 | Application Insights | `appi` | `appi-web-prod-frc-001` |
 | App Service plan | `asp` | `asp-web-prod-frc-001` |
@@ -60,7 +62,7 @@ Si un type manque, je reprends l'abréviation donnée par Microsoft dans le Clou
 - **Storage account** : 3 à 24 caractères, minuscules et chiffres seulement, sans tiret, et un nom unique dans le monde entier. Format : `st` + `orsane` + usage + numéro, par exemple `storsaneged001`.
 - **Machine virtuelle** : le nom d'ordinateur Windows est limité à 15 caractères. Format court : `vm-<rôle>-<env court>-<nn>`, avec `prd`, `dev` ou `tst`, par exemple `vm-web-prd-01`. La région n'y figure pas : elle est dans le nom du resource group.
 - **Noms uniques dans le monde** (Key Vault, storage account, App Service) : je garde `orsane` dans le nom pour éviter les collisions avec d'autres clients Azure.
-- **Ressources enfants** (subnet, lock, règle de NSG) : elles vivent à l'intérieur d'une autre ressource, donc pas besoin de répéter l'environnement et la région. `snet-web`, `lock-socle`.
+- **Ressources enfants** (subnet, lock, règle de NSG, federated credential) : elles vivent à l'intérieur d'une autre ressource, donc pas besoin de répéter l'environnement et la région. `snet-web`, `lock-socle`, `fc-github-env-lab`.
 - **Objets de portée** (management group, abonnement, budget, initiative) : ils ne sont pas dans une région. On garde le préfixe et un nom lisible.
 - **Noms imposés par Azure** : `GatewaySubnet`, `AzureFirewallSubnet`, `AzureBastionSubnet`… s'écrivent exactement comme Azure l'exige.
 
