@@ -12,7 +12,7 @@ Chaque **partie** est une mission que j'ai réalisée moi-même : j'y documente 
 
 | Saison | Certification | Thème | Avancement |
 |---|---|---|---|
-| [S0 – Mise en place](saisons/s0-mise-en-place/README.md) | – | Sécuriser le compte et le budget, outiller le poste | en cours |
+| [S0 – Mise en place](saisons/s0-mise-en-place/README.md) | – | Sécuriser le compte et le budget, outiller le poste | ✅ terminée |
 | S1 | AZ-104 Azure Administrator | Premières charges de travail sur Azure | à venir |
 | S2 | SC-300 Identity and Access Administrator | Identité hybride, authentification forte, rachat d'une néobanque | à venir |
 | S3 | SC-500 Cloud and AI Security Engineer | Sécuriser la nouvelle banque en ligne et son chatbot IA | à venir |
@@ -25,7 +25,7 @@ La suite sera décidée après la saison 4.
 | Code | Partie | Épisode | État |
 |---|---|---|---|
 | S0P01 | [Sécuriser le tenant et l'abonnement avant tout déploiement](saisons/s0-mise-en-place/s0p01-securisation/) | – | ✅ validée |
-| S0P02 | [Outillage du poste et repo GitHub](saisons/s0-mise-en-place/s0p02-outillage/) | – | 🟨 en cours |
+| S0P02 | [Outillage du poste et repo GitHub](saisons/s0-mise-en-place/s0p02-outillage/) | – | ✅ validée |
 
 ## Comment chaque partie est documentée
 
