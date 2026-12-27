@@ -1,6 +1,6 @@
 # Comptes et rôles
 
-Dernière mise à jour : novembre 2026 (partie S0P01).
+Dernière mise à jour : décembre 2026 (partie S0P02).
 
 Ce document dit qui administre le tenant `Banque Orsane - Lab` et l'abonnement `sub-orsane-lab-001`, avec quels droits, et comment on reprend la main si quelque chose tourne mal. Il ne contient volontairement aucun secret : pas de mot de passe, pas de code de récupération, pas de lieu de rangement.
 
@@ -15,6 +15,14 @@ Ce document dit qui administre le tenant `Banque Orsane - Lab` et l'abonnement `
 | `bg-02` | Accès d'urgence | Global Administrator | Aucun (élévation d'accès si besoin) | Passkey Windows Hello sur le PC + passkey dans Bitwarden |
 
 Tous les comptes sauf le compte personnel sont des comptes cloud, créés directement dans Entra ID.
+
+## L'identité du pipeline
+
+Depuis S0P02, il y a aussi une identité qui n'est pas une personne : `id-github-shared-frc-001`, une managed identity que GitHub Actions utilise pour créer et supprimer des ressources. Elle est Contributor sur l'abonnement. Elle ne peut donc ni donner des droits, ni retirer un lock.
+
+Elle n'a aucun mot de passe. Azure accepte seulement les jetons envoyés par l'environment `lab` de ce repo, et cet environment est réservé à la branche `main`. Si je pense qu'elle a été détournée, je supprime sa federated credential `fc-github-env-lab` : plus personne ne peut se connecter avec.
+
+Contributor sur tout l'abonnement, c'est large. Je le réduirai avec un rôle sur mesure plus tard dans le lab.
 
 ## Pourquoi c'est organisé comme ça
 
